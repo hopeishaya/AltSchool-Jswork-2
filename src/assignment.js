@@ -2,7 +2,7 @@
 // DO NOT REMOVE THE EXPORT KEYWORDS
 // ========================
 
-/**
+/*
  * Challenge - 1
  *
  * Calculate and return the sum of the numbers between 1 and a destination.
@@ -13,12 +13,16 @@
  * @returns number the sum of the numbers from 1 to destination
  */
 export function sumOfNumbersTo(destination) {
-    console.log(destination)
-    // write your code here
-    return 0
+    console.log(destination);
+
+    if (typeof destination !== "number" || destination < 1) {
+        throw new Error("Invalid input: destination must be a positive number starting from 1!");
+    }
+
+    return (destination * (destination + 1))/ 2;
 }
 
-/**
+/*
  * Challenge - 2
  *
  * Calculate count, sum and put each even number in an array, from 0 to a destination. The returned object should have the following keys: count, sum, arrayOfEvenNumbers.
@@ -27,22 +31,18 @@ export function sumOfNumbersTo(destination) {
  * @returns the object containing count, sum, arrayOfEvenNumbers from 1 to destination
  */
 export function evenNumbersWithin(destination) {
-    console.log(destination)
-    // get the number from 0 to destination
-    const sum = 0
-    const count = 0
-    const arrayOfEvenNumbers = []
-
-    // write your code here
+    const arrayOfEvenNumbers = [];
+    for(let i = 0; i <= destination; i++) {
+    if (i % 2 === 0) arrayOfEvenNumbers.push(i);
+    }
 
     return {
-        count,
-        sum,
+        count:arrayOfEvenNumbers.length,
+        sum:arrayOfEvenNumbers.reduce((a,b) => a+b,0),
         arrayOfEvenNumbers,
     }
 }
-
-/**
+/*
  * Challenge - 3
  *
  * Given an array of numbers representing temperatures in Celsius,
@@ -55,16 +55,12 @@ export function evenNumbersWithin(destination) {
  * @param {Array} arrayOfNumbers the array containing temperatures in Celsius to be converted
  * @returns Array the converted temperatures in Fahrenheit
  */
-export function celsiusToFahrenheit(arrayOfNumbers) {
-    console.log(arrayOfNumbers)
-    const result = []
-
-    // write your code here
-
-    return result
-}
-
-/**
+ 
+    // Celsius to Fahrenheit conversion
+export function celsiusToFahrenheit(celsiusArray) {
+    return celsiusArray.map(celsius=> Math.trunc((celsius * 9) /5 + 32))
+    }
+/*
  * Challenge - 4
  *
  * Calculates the count and sum of odd numbers from 0 to the given destination.
@@ -74,21 +70,17 @@ export function celsiusToFahrenheit(arrayOfNumbers) {
  * @returns {object} the count, sum, and arrayOfOddNumbers
  */
 export function oddNumbersWithin(destination) {
-    console.log(destination)
-    // get the number from 0 to destination
-    const sum = 0
-    const count = 0
-    const arrayOfOddNumbers = []
-
-    // write your code here
-
+    // const arrayOfEvenNumbers = []; 
+        for(let i = 0; i => destination; i++) {
+        if (i % 2 !== 0) 
+            arrayOfOddNumbers.push(i);
+        }
     return {
-        count,
-        sum,
+        count:arrayOfOddNumbers.length,
+        sum:arrayOfOddNumbers.reduce((a, b) => a + b, 0),
         arrayOfOddNumbers,
-    }
+    };
 }
-
 /**
  * Challenge - 5
  *
@@ -100,18 +92,12 @@ export function oddNumbersWithin(destination) {
  * @returns {object} the count, sum, and arrayOfMultiples
  */
 export function findMultiples(arrayOfNumbers, factor) {
-    console.log(arrayOfNumbers, factor)
-    const sum = 0
-    const count = 0
-    const arrayOfMultiples = []
-
-    // write your code here
-
+const arrayOfMultiples = arrayOfNumbers.filter(num => num % factor===0);
     return {
-        count,
-        sum,
+        count: arrayOfMultiples.length,
+        sum:arrayOfMultiples.reduce((a, b) => a + b, 0),
         arrayOfMultiples,
-    }
+   };
 }
 
 /**
@@ -126,12 +112,13 @@ export function findMultiples(arrayOfNumbers, factor) {
  * @returns {Array} the array of factorial results
  */
 export function calculateFactorials(arrayOfNumbers) {
-    console.log(arrayOfNumbers)
-    const result = []
-
-    // write your code here
-
-    return result
+    return arrayOfNumbers.map((num) => {
+        if (num < 0) return 0;
+        if (num === 0) return 1;
+        let factorial = 1;
+        for (let i = 1; i <= num; i++) factorial *= i;
+        return factorial;
+    });
 }
 
 /**
@@ -144,21 +131,24 @@ export function calculateFactorials(arrayOfNumbers) {
  * @param {Array} arrayOfNumbers the array of numbers to check for primes
  * @returns {object} the count, sum, and arrayOfPrimes
  */
-export function findPrimeNumbers(arrayOfNumbers) {
-    console.log(arrayOfNumbers)
-    const sum = 0
-    const count = 0
-    const arrayOfPrimes = []
+export function findPrimeNumbers(arrayOfNumbers){
+    function isPrime(n) {
+        if (n <= 1) return false;
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i === 0) return false;
+        }
+        return true;
+    }
 
-    // write your code here
+    const arrayOfPrimes = arrayOfNumbers.filter(isPrime)
 
     return {
-        count,
-        sum,
+        count: arrayOfPrimes.length,
+        sum: arrayOfPrimes.reduce((a, b) => a + b, 0),
         arrayOfPrimes,
-    }
+    };
 }
-
+    
 /**
  * Challenge - 8
  *
@@ -167,13 +157,8 @@ export function findPrimeNumbers(arrayOfNumbers) {
  * @param {Array} arrayOfNumbers the array of numbers to double
  * @returns {Array} the array of doubled numbers
  */
-export function doubleTheValues(arrayOfNumbers) {
-    console.log(arrayOfNumbers)
-    const result = []
-
-    // write your code here
-
-    return result
+export function doubleTheValues(arrayOfNumbers){
+return arrayOfNumbers.map(num => num * 2);
 }
 
 // ========================
